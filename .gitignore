@@ -26,3 +26,4 @@ mono_crash.*.json
 
 # Specific ignores
 .DS_Store
+/DesignDocument
