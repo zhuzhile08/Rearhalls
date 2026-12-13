@@ -1,0 +1,187 @@
+[gd_scene format=4 uid="uid://diicia8hqutev"]
+
+[ext_resource type="Texture2D" uid="uid://bujfsmbc03dr2" path="res://Assets/Lighter_Lighter.png" id="1_ao8s5"]
+[ext_resource type="Script" uid="uid://cdbnyobhpjhs1" path="res://Objects/Lighter.gd" id="1_qyj5j"]
+[ext_resource type="Script" uid="uid://cfdr0qxr85d4d" path="res://Objects/Fire.gd" id="2_ao8s5"]
+[ext_resource type="Material" uid="uid://cpxbrawnf1123" path="res://Assets/LigherMat.tres" id="2_gyokh"]
+[ext_resource type="Material" uid="uid://38t1hge5o0fa" path="res://Assets/LighterFireMat.tres" id="3_3ovip"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7mb0h"]
+size = Vector3(0.09289551, 0.22146606, 0.16218185)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mpyiu"]
+resource_name = "LighterMat"
+cull_mode = 2
+albedo_texture = ExtResource("1_ao8s5")
+roughness = 0.5
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_vdwcq"]
+resource_name = "Lighter_Cube_001"
+_surfaces = [{
+"aabb": AABB(-0.030860698, -0.0689829, -0.06676962, 0.061721396, 0.20018856, 0.13353924),
+"attribute_data": PackedByteArray("mGyIPgDFjjwjKvk+4DmTPIWb+D6Ac/I9Iyr5Piau7j6YbIg+Moy7PphsiD7YZu4+k5ELPUhW8T0KzA09xOF3PoAGED0yjLs+CswNPcThdz6ABhA9Moy7Pvrdhz5IVvE9k5ELPUhW8T3PMHs/yR8APy3XPD9OUoE+zzB7P1JSgT7TMHs/AHZcPC3XPD/HHwA/qDE9P1z+Nz/PMHs/S1d6P4LclT5LV3o/eZGWPlz+Nz8t1zw/XP43P6QxPT9JV3o/eZGWPklXej/bx0A/AHZcPEqLez9e/jc/Kdc8P0tXej+K3JU+Xf43P65m9D4o6RY/WzsQP8KTMz+uZvQ+wpMzP1s7ED8SLCI/RJluPijpFj9EmW4+xJMzP65m9D4KpQA/5RwYPyjpFj9EmW4+CqUAP7BVAj0o6RY/sFUCPQqlAD/lHBg/CqUAPztiNz8KpQA/O2I3PyjpFj9EmW4+xJMzP65m9D4o6RY/RJluPijpFj+uZvQ+wpMzP1s7ED8SLCI/WzsQP8KTMz/63Yc+SFbxPdTi+D5gcHg+SSWIPsThdz4jKvk+gNO7PphsiD4yjLs+SSWIPsThdz4="),
+"bone_aabbs": [AABB(-0.029154455, -0.0689829, -0.06307802, 0.05830891, 0.17698677, 0.12615605), AABB(-0.030860698, 0.057977106, -0.06676962, 0.061721396, 0.07322855, 0.13353924)],
+"format": 34359745559,
+"index_count": 132,
+"index_data": PackedByteArray("DQAOAA8AGQAPAA4AGQAQAA8ADQARAA4AEQANABoAEQAaABIAEgAaABMAEgATABsAFQASABsAFQAbABQAHAAXABgAHAAWABcAHQAeAB8AHQAgAB4AHwAhAB0AHwAiACEAIQAjAB0AIwAkAB0AIQAlACMAJgAlACEAJgAnACUAIwAoACQAKQAkACgAKQAqACQAKwAsAC0AKwAuACwALgAvACwALgAwAC8AAAACADEAAAABAAIAMgAxAAIAMgAzADEANAAzADIABwAxADMABwAGADEACAAHADMACAAzAAQANAAEADMAAwAEADQAAwAFAAQACQA1ADYACQAKADUADAAJADYADAA2AAsA"),
+"lods": [0.10101562, PackedByteArray("DQAOAA8ADgAQAA8ADQARAA4AEQANABIAEgANABMAEgATABQAFQASABQAFgAXABgAAAABAAIAAwAEAAIAAwAFAAQAAgAEAAYABwAGAAQACAAHAAQACQAKAAsADAAJAAsA"), 0.17964888, PackedByteArray("AAABAAIAAwAEAAIAAwAFAAQAAgAEAAYABwAGAAQACAAHAAQACQAKAAsADAAJAAsA")],
+"material": SubResource("StandardMaterial3D_mpyiu"),
+"name": "LighterMat",
+"primitive": 3,
+"skin_data": PackedByteArray("AQAAAAAAAAD//wAAAAAAAAEAAAAAAAAA//8AAAAAAAABAAAAAAAAAP//AAAAAAAAAQAAAAAAAAD//wAAAAAAAAEAAAAAAAAA//8AAAAAAAABAAAAAAAAAP//AAAAAAAAAQAAAAAAAAD//wAAAAAAAAEAAAAAAAAA//8AAAAAAAABAAAAAAAAAP//AAAAAAAAAQAAAAAAAAD//wAAAAAAAAEAAAAAAAAA//8AAAAAAAABAAAAAAAAAP//AAAAAAAAAQAAAAAAAAD//wAAAAAAAAAAAAAAAAAA//8AAAAAAAAAAAAAAAAAAP//AAAAAAAAAAAAAAAAAAD//wAAAAAAAAAAAAAAAAAA//8AAAAAAAAAAAAAAAAAAP//AAAAAAAAAAAAAAAAAAD//wAAAAAAAAAAAAAAAAAA//8AAAAAAAAAAAAAAAAAAP//AAAAAAAAAAAAAAAAAAD//wAAAAAAAAAAAAAAAAAA//8AAAAAAAAAAAAAAAAAAP//AAAAAAAAAAAAAAAAAAD//wAAAAAAAAAAAAAAAAAA//8AAAAAAAAAAAAAAAAAAP//AAAAAAAAAAAAAAAAAAD//wAAAAAAAAAAAAAAAAAA//8AAAAAAAAAAAAAAAAAAP//AAAAAAAAAAAAAAAAAAD//wAAAAAAAAAAAAAAAAAA//8AAAAAAAAAAAAAAAAAAP//AAAAAAAAAAAAAAAAAAD//wAAAAAAAAAAAAAAAAAA//8AAAAAAAAAAAAAAAAAAP//AAAAAAAAAAAAAAAAAAD//wAAAAAAAAAAAAAAAAAA//8AAAAAAAAAAAAAAAAAAP//AAAAAAAAAAAAAAAAAAD//wAAAAAAAAAAAAAAAAAA//8AAAAAAAAAAAAAAAAAAP//AAAAAAAAAAAAAAAAAAD//wAAAAAAAAAAAAAAAAAA//8AAAAAAAAAAAAAAAAAAP//AAAAAAAAAAAAAAAAAAD//wAAAAAAAAAAAAAAAAAA//8AAAAAAAAAAAAAAAAAAP//AAAAAAAAAAAAAAAAAAD//wAAAAAAAAEAAAAAAAAA//8AAAAAAAABAAAAAAAAAP//AAAAAAAAAQAAAAAAAAD//wAAAAAAAAEAAAAAAAAA//8AAAAAAAABAAAAAAAAAP//AAAAAAAAAQAAAAAAAAD//wAAAAAAAA=="),
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 55,
+"vertex_data": PackedByteArray("ks/8vGd5bT2Dvoi9k8/8PGd5bT2Dvoi9k8/8PBCB/T2Dvoi9ks/8PGd5bT2Dvog9k8/8vBCB/T2Dvog9k8/8vGd5bT2Dvog9ks/8vGd5bT2Dvoi9k8/8vGd5bT0AAACAk8/8vGd5bT2Dvog9k8/8PGd5bT0AAACAks/8PGd5bT2Dvog9k8/8PBCB/T2Dvoi9k8/8PGd5bT2Dvoi9UtXuvOhGjb0NL4G9U9XuPOhGjT0NL4G9UtXuvOhGjT0NL4G9U9XuvOhGjT0NL4E9U9XuPOhGjb0NL4G9UtXuPOhGjb0NL4E9U9XuvOhGjT0NL4E9U9XuPOhGjT0NL4G9U9XuPOhGjb0NL4G9UtXuvOhGjb0NL4G9UtXuvOhGjT0NL4G9U9XuvOhGjT0NL4E9UtXuPOhGjT0NL4E9U9XuvOhGjb0NL4E9UtXuPOhGjT0NL4E9U9XuvOhGjb0NL4E9Awt+PCIx3T1InMa8AAt+PNVsiz03Qim9Awt+PNVsiz1InMa8AAt+PAkSvT03Qim9Awt+PCIx3T1KnMY8Awt+PNVsiz1KnMY8Awt+vCIx3T1InMa8AAt+PAkSvT03Qim9Awt+vCIx3T1KnMY8Awt+PNVsiz1KnMY8Awt+vNVsiz1KnMY8Awt+vAkSvT02Qim9Awt+vNVsiz02Qim9AAt+PNVsiz03Qim9Awt+vNVsiz1KnMY8Awt+vCIx3T1InMa8Awt+vCIx3T1KnMY8Awt+vNVsiz1InMa8Awt+vAkSvT02Qim9Awt+vNVsiz02Qim9ks/8vBCB/T2Dvoi9k8/8PMdaBj4AAACAk8/8vMdaBj4AAACAks/8PBCB/T2Dvog9ks/8PBCB/T2Dvog9k8/8PMdaBj4AAACAAAD/v0L/0J////+/ob+hv+3X1tSHv6Ow/7//f0D/LuDWVBCoZr7f2f8//3+gv17AAAD/v/9///8AAP9//3////8//3//f///////f/9/AAD/v/9//38AAO3X1tQMYoIe////v/9/AACqKqoq/z//z1TVVNX/H//fqipU1f8//69UVaqq/x//n1TVqir/H/+fqqpUVf8/mLlUVaqq/x//n1TVVNX/n//PVNWqKv+f/6+qKqoq/9//76oqVNX/3/+PVFWqqv8f/++qqqqq/z//z1RVVFX/H//fqqqqqv8//79UVVRV/x//j5XHYs7SHNyD////vwAA/5////9//v8AgLznes+hGKGYqqqqqszMmPn/v/9//v//n2k4Ys7hIwCAvOd6z+1YAIBUVaqq/7////+//3//f////z//f/9///9CGHrPEacAgAAA/7//fwCA////v/9/AID/P/9/AAD/X2k4Ys4Z7D93VFWqqv8f/w8AAP9//v/+f0IYes9d511nAAD/v////x8RKNbUrMzI4Nu9I8JrwuqgJEIjwknCAd8oqxCo1eHHnyirEKj6QvkO270jwts9EiE=")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="Skin" id="Skin_2if62"]
+resource_name = "Skin"
+bind_count = 3
+bind/0/name = &"Base"
+bind/0/bone = -1
+bind/0/pose = Transform3D(-7.5896713e-07, 0, 1, 0, 1.0000001, 0, -1, 0, -7.5896713e-07, -0.057349008, 0.059582155, 4.918252e-08)
+bind/1/name = &"Cap"
+bind/1/bone = -1
+bind/1/pose = Transform3D(-7.589672e-07, 0, 1, 0, 1.0000001, 0, -1, 0, -7.589672e-07, -0.057349008, -0.064426355, 4.9182525e-08)
+bind/2/name = &"Fire_2"
+bind/2/bone = -1
+bind/2/pose = Transform3D(-7.589672e-07, 0, 1, 0, 1.0000001, 0, -1, 0, -7.589672e-07, -0.0029553473, -0.10019924, 7.8995255e-09)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ll7s5"]
+resource_name = "FireMat"
+transparency = 4
+cull_mode = 2
+albedo_texture = ExtResource("1_ao8s5")
+roughness = 0.5
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_iypb6"]
+resource_name = "Lighter_Cube_002"
+_surfaces = [{
+"aabb": AABB(-0.025449006, 0.00051455497, 0.00030475223, 0.05089801, 0.09721511, 1e-05),
+"attribute_data": PackedByteArray("FvUDPAovNT/2Cng+g8p+Pxb1AzyDyn4/9gp4PgovNT8="),
+"bone_aabbs": [AABB(0, 0, 0, -1, -1, -1), AABB(0, 0, 0, -1, -1, -1), AABB(-0.025449006, 0.00051455497, 0.00030475223, 0.05089801, 0.09722511, 9.999989e-06)],
+"format": 34359745559,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAAADAAEA"),
+"material": SubResource("StandardMaterial3D_ll7s5"),
+"name": "FireMat",
+"primitive": 3,
+"skin_data": PackedByteArray("AgAAAAAAAAD//wAAAAAAAAIAAAAAAAAA//8AAAAAAAACAAAAAAAAAP//AAAAAAAAAgAAAAAAAAD//wAAAAAAAA=="),
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("b3rQvH0myD0nx585b3rQPDPjBjonx585b3rQvDPjBjonx585b3rQPH0myD0nx585/3//f////7//f/9/////v/9//3////+//3//f////78=")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="Animation" id="Animation_0dib1"]
+resource_name = "Close"
+length = 0.29166666
+tracks/0/type = "rotation_3d"
+tracks/0/imported = true
+tracks/0/enabled = true
+tracks/0/path = NodePath("Armature/Skeleton3D:Cap")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, -6.1703776e-07, -1.2235718e-13, -0.8129968, 0.5822682, 0.033333335, 1, -6.1703776e-07, -1.2235718e-13, -0.8129968, 0.5822682, 0.06666667, 1, -6.00157e-07, -8.197524e-14, -0.79075503, 0.6121327, 0.1, 1, -5.544986e-07, -4.8240102e-14, -0.7305964, 0.6828096, 0.13333334, 1, -4.7051006e-07, -3.6727115e-14, -0.6199347, 0.7846534, 0.2, 1, -2.1019781e-07, -4.0156145e-14, -0.27695245, 0.9608837, 0.23333333, 1, -9.8452475e-08, -5.1071648e-14, -0.12971894, 0.99155086, 0.26666668, 1, -2.8256707e-08, -4.5493936e-14, -0.037230402, 0.9993068, 0.29166666, 1, 0, -2.842171e-14, 0, 1)
+tracks/1/type = "scale_3d"
+tracks/1/imported = true
+tracks/1/enabled = true
+tracks/1/path = NodePath("Armature/Skeleton3D:Fire_2")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 1, 1, 1, 0.16666667, 1, 1, 1, 1, 0.2, 1, 0.81177723, 0.8117773, 0.81177723, 0.23333333, 1, 0.50255406, 0.5025541, 0.50255406, 0.26666668, 1, 0.23366436, 0.23366436, 0.23366436, 0.29166666, 1, 0.09249741, 0.09249741, 0.09249741)
+
+[sub_resource type="Animation" id="Animation_8ldup"]
+resource_name = "Open"
+length = 0.2917
+tracks/0/type = "rotation_3d"
+tracks/0/imported = true
+tracks/0/enabled = true
+tracks/0/path = NodePath("Armature/Skeleton3D:Cap")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, -2.842171e-14, 0, 1, 0.033333335, 1, 0, -2.842171e-14, 0, 1, 0.06666667, 1, -2.8256716e-08, -2.8534534e-14, -0.037230484, 0.9993068, 0.1, 1, -9.845248e-08, -2.8202053e-14, -0.12971903, 0.9915508, 0.13333334, 1, -2.1019788e-07, -2.6819899e-14, -0.27695253, 0.9608836, 0.2, 1, -4.705101e-07, -1.9976396e-14, -0.6199348, 0.7846533, 0.23333333, 1, -5.544986e-07, -2.9635792e-14, -0.7305965, 0.6828095, 0.26666668, 1, -6.00157e-07, -7.0973284e-14, -0.7907551, 0.6121327, 0.2917, 1, -6.1703776e-07, -1.2235718e-13, -0.8129968, 0.5822682)
+tracks/1/type = "scale_3d"
+tracks/1/imported = true
+tracks/1/enabled = true
+tracks/1/path = NodePath("Armature/Skeleton3D:Fire_2")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0.0963696, 0.09636961, 0.0963696, 0.16666667, 1, 0.0963696, 0.09636961, 0.0963696, 0.2, 1, 0.28378928, 0.28378928, 0.28378928, 0.23333333, 1, 0.59169304, 0.59169304, 0.59169304, 0.26666668, 1, 0.85943544, 0.85943544, 0.85943544, 0.29166666, 1, 1, 1, 1)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_v7rc5"]
+_data = {
+&"Close": SubResource("Animation_0dib1"),
+&"Open": SubResource("Animation_8ldup")
+}
+
+[node name="Lighter" type="Node3D" unique_id=697738351 node_paths=PackedStringArray("_animationPlayer")]
+script = ExtResource("1_qyj5j")
+_animationPlayer = NodePath("AnimationPlayer")
+
+[node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=27668838]
+collision_layer = 32768
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=349439234]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00030517578, 0.028366089, -3.2424927e-05)
+shape = SubResource("BoxShape3D_7mb0h")
+
+[node name="Armature" type="Node3D" parent="." unique_id=1593723456]
+
+[node name="Skeleton3D" type="Skeleton3D" parent="Armature" unique_id=1979375407]
+bones/0/name = "Base"
+bones/0/parent = -1
+bones/0/rest = Transform3D(-7.1525574e-07, 0, -1, 0, 0.99999994, 0, 1, 0, -7.1525574e-07, 5.6565104e-09, -0.05958215, 0.057349008)
+bones/0/enabled = true
+bones/0/position = Vector3(5.6565104e-09, -0.05958215, 0.057349008)
+bones/0/rotation = Quaternion(0, -0.707107, 0, 0.70710653)
+bones/0/scale = Vector3(1, 0.99999994, 1)
+bones/1/name = "Cap"
+bones/1/parent = 0
+bones/1/rest = Transform3D(1, 0, -5.684342e-14, 0, 1, 0, 5.684342e-14, 0, 1, -4.2951753e-15, 0.12400851, -4.440892e-16)
+bones/1/enabled = true
+bones/1/position = Vector3(-4.2951753e-15, 0.12400851, -4.440892e-16)
+bones/1/rotation = Quaternion(0, -2.842171e-14, 0, 1)
+bones/1/scale = Vector3(1, 1, 1)
+bones/2/name = "Fire_2"
+bones/2/parent = 0
+bones/2/rest = Transform3D(1, 0, -5.684342e-14, 0, 1, 0, 5.684342e-14, 0, 1, -0.05439366, 0.1597814, 4.1282995e-08)
+bones/2/enabled = true
+bones/2/position = Vector3(-0.05439366, 0.1597814, 4.1282995e-08)
+bones/2/rotation = Quaternion(0, -2.842171e-14, 0, 1)
+bones/2/scale = Vector3(0.096369624, 0.096369624, 0.096369624)
+
+[node name="Lighter" type="MeshInstance3D" parent="Armature/Skeleton3D" unique_id=2010054413]
+mesh = SubResource("ArrayMesh_vdwcq")
+skin = SubResource("Skin_2if62")
+skeleton = NodePath("..")
+surface_material_override/0 = ExtResource("2_gyokh")
+
+[node name="BoneAttachment3D" type="BoneAttachment3D" parent="Armature/Skeleton3D" unique_id=34435308]
+transform = Transform3D(-6.8928934e-08, 0, -0.096369624, 0, 0.09636962, 0, 0.096369624, 0, -6.8928934e-08, 3.2788923e-09, 0.10019923, 0.0029553473)
+bone_name = "Fire_2"
+bone_idx = 2
+
+[node name="Fire" type="MeshInstance3D" parent="Armature" unique_id=1181681018 node_paths=PackedStringArray("_attachment")]
+mesh = SubResource("ArrayMesh_iypb6")
+surface_material_override/0 = ExtResource("3_3ovip")
+script = ExtResource("2_ao8s5")
+_attachment = NodePath("../Skeleton3D/BoneAttachment3D")
+
+[node name="Lights" type="Node3D" parent="." unique_id=2022538649]
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Lights" unique_id=2067423554]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.10411291, 0.18623346, 0.011328012)
+light_color = Color(0.9935165, 0.7730515, 0.49133968, 1)
+light_energy = 0.5
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="Lights" unique_id=2023506561]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14735506, 0.20741236)
+light_color = Color(0.9935165, 0.7730515, 0.49133968, 1)
+light_energy = 0.5
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2077388725]
+libraries/ = SubResource("AnimationLibrary_v7rc5")

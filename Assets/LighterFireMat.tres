@@ -1,0 +1,35 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://38t1hge5o0fa"]
+
+[ext_resource type="Shader" uid="uid://dn7r4kdyrgru2" path="res://Assets/LighterFire.gdshader" id="1_mvjgu"]
+[ext_resource type="Texture2D" uid="uid://bujfsmbc03dr2" path="res://Assets/Lighter_Lighter.png" id="2_o844c"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_mvjgu")
+shader_parameter/albedo_tex = ExtResource("2_o844c")
+shader_parameter/albedo_color = Color(1, 1, 1, 1)
+shader_parameter/vertex_color_mix = 1.0
+shader_parameter/texture_filter = 0
+shader_parameter/uv_scale = Vector2(1, 1)
+shader_parameter/uv_offset = Vector2(0, 0)
+shader_parameter/uv_scroll = Vector2(0, 0)
+shader_parameter/affine = 1.0
+shader_parameter/affine_limit = 8.0
+shader_parameter/pixel_size = 1.0
+shader_parameter/snap_strength = 1.0
+shader_parameter/jitter = 1.999999955296
+shader_parameter/jitter_rate = 30.0
+shader_parameter/lit = 1.0
+shader_parameter/glow = 1.0
+shader_parameter/emission_strength = 3.999999910592
+shader_parameter/matcap_amount = 0.0
+shader_parameter/billboard = 0
+shader_parameter/fog_amount = 0.0
+shader_parameter/fog_color = Color(0.05, 0.06, 0.08, 1)
+shader_parameter/fog_start = 8.0
+shader_parameter/fog_end = 30.0
+shader_parameter/color_bits = 5
+shader_parameter/dither_amount = 1.0
+shader_parameter/cutout = 0.0
+shader_parameter/fireSpeed = 8.0
+shader_parameter/fireStrength = 0.02

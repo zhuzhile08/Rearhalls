@@ -1,0 +1,124 @@
+[gd_scene format=3 uid="uid://drj5l6cuickqd"]
+
+[ext_resource type="Script" uid="uid://lexl5tnsue4t" path="res://Entities/Player/Player.gd" id="1_vweq0"]
+[ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="2_1des2"]
+[ext_resource type="Script" uid="uid://du5mikffthajl" path="res://Entities/Player/Head.gd" id="2_hj1c0"]
+[ext_resource type="Script" uid="uid://t5j50pi3sph" path="res://Common/ValueResource.gd" id="2_x44r4"]
+[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="3_an6q6"]
+[ext_resource type="PackedScene" uid="uid://diicia8hqutev" path="res://Objects/Lighter.tscn" id="4_1des2"]
+[ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="4_an6q6"]
+[ext_resource type="Script" uid="uid://bngwqfgm1fuok" path="res://Entities/Player/Hand.gd" id="5_t38ms"]
+[ext_resource type="Texture2D" uid="uid://de1ya0ix1k01" path="res://Assets/StaminaBar.png" id="9_761t5"]
+[ext_resource type="Texture2D" uid="uid://dpsfyn5jxdnlo" path="res://Assets/Crosshair.png" id="10_hacra"]
+[ext_resource type="Script" uid="uid://d2xoi31ctfmlx" path="res://Entities/Player/StaminaBar.gd" id="10_jynvv"]
+
+[sub_resource type="Resource" id="Resource_hj1c0"]
+script = ExtResource("2_x44r4")
+metadata/_custom_type_script = "uid://t5j50pi3sph"
+
+[sub_resource type="Resource" id="Resource_761t5"]
+script = ExtResource("2_x44r4")
+value = 100.0
+metadata/_custom_type_script = "uid://t5j50pi3sph"
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_7mb0h"]
+
+[sub_resource type="Resource" id="Resource_1des2"]
+script = ExtResource("3_an6q6")
+transition = 5
+
+[sub_resource type="Resource" id="Resource_an6q6"]
+script = ExtResource("4_an6q6")
+fov = 70.0
+metadata/_custom_type_script = "uid://b8hhnqsugykly"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hacra"]
+atlas = ExtResource("9_761t5")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jynvv"]
+atlas = ExtResource("9_761t5")
+region = Rect2(32, 0, 32, 32)
+
+[node name="Player" type="CharacterBody3D" unique_id=837175114 node_paths=PackedStringArray("_head", "_hand", "_collisionShape", "_staminaBar")]
+collision_layer = 0
+script = ExtResource("1_vweq0")
+ACCELERATION = 70.0
+CAMERA_SENS = 0.006
+_health = SubResource("Resource_hj1c0")
+_stamina = SubResource("Resource_761t5")
+_head = NodePath("Head")
+_hand = NodePath("Head/Hand")
+_collisionShape = NodePath("CollisionShape3D")
+_staminaBar = NodePath("Interface/StaminaBar")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=651253389]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_7mb0h")
+
+[node name="Head" type="Node3D" parent="." unique_id=764251258 node_paths=PackedStringArray("_hand")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+script = ExtResource("2_hj1c0")
+_hand = NodePath("Hand")
+
+[node name="PhantomCamera3D" type="Node3D" parent="Head" unique_id=2078806780]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.016458511, 0)
+script = ExtResource("2_1des2")
+tween_resource = SubResource("Resource_1des2")
+tween_on_load = false
+camera_3d_resource = SubResource("Resource_an6q6")
+metadata/_custom_type_script = "uid://csjccrhj5wnx7"
+
+[node name="Hand" type="Node3D" parent="Head" unique_id=1941877705 node_paths=PackedStringArray("items", "_rayCast")]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+script = ExtResource("5_t38ms")
+items = [null, null]
+_rayCast = NodePath("RayCast3D")
+
+[node name="RayCast3D" type="RayCast3D" parent="Head/Hand" unique_id=2024151356]
+transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+target_position = Vector3(0, 0, -2)
+collision_mask = 32768
+
+[node name="Lighter" parent="Head/Hand" unique_id=697738351 instance=ExtResource("4_1des2")]
+transform = Transform3D(0.98340225, -0.14481798, 0.10930596, 0.14393161, 0.9894583, 0.015998116, -0.11047051, 1.8626451e-09, 0.99387944, 0.36627138, -0.27877438, -0.60281557)
+IS_ITEM = true
+
+[node name="Interface" type="CanvasLayer" parent="." unique_id=971462182]
+
+[node name="StaminaBar" type="TextureProgressBar" parent="Interface" unique_id=189600560]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -115.0
+offset_top = -130.0
+offset_right = 115.0
+offset_bottom = -119.0
+grow_horizontal = 2
+grow_vertical = 0
+max_value = 1.0
+step = 0.0
+value = 1.0
+fill_mode = 6
+nine_patch_stretch = true
+stretch_margin_left = 2
+stretch_margin_top = 2
+stretch_margin_right = 2
+stretch_margin_bottom = 2
+texture_under = SubResource("AtlasTexture_hacra")
+texture_progress = SubResource("AtlasTexture_jynvv")
+script = ExtResource("10_jynvv")
+_resource = SubResource("Resource_761t5")
+
+[node name="CenterContainer" type="CenterContainer" parent="Interface" unique_id=1809302116]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CrossHair" type="TextureRect" parent="Interface/CenterContainer" unique_id=556797591]
+layout_mode = 2
+texture = ExtResource("10_hacra")

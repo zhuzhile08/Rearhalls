@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://d2k2g4j1eqfk2"]
+
+[node name="PlayerUi" type="CanvasLayer" unique_id=971462182]
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=189600560]
+offset_right = 40.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true

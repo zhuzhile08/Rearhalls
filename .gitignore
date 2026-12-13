@@ -11,6 +11,9 @@ export.cfg
 export_credentials.cfg
 *.tmp
 
+# Godot addon ignors
+addons/*/examples
+
 # Imported translations (automatically generated from CSV files)
 *.translation
 
