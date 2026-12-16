@@ -1,5 +1,6 @@
 extends GameObject
 
+
 #region Scene members and variabels
 
 @export var _animationPlayer : AnimationPlayer = null

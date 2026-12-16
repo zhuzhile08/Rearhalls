@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://bujfsmbc03dr2" path="res://Assets/Lighter_Lighter.png" id="1_ao8s5"]
 [ext_resource type="Script" uid="uid://cdbnyobhpjhs1" path="res://Objects/Lighter.gd" id="1_qyj5j"]
 [ext_resource type="Script" uid="uid://cfdr0qxr85d4d" path="res://Objects/Fire.gd" id="2_ao8s5"]
+[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="2_b5rru"]
 [ext_resource type="Material" uid="uid://cpxbrawnf1123" path="res://Assets/LigherMat.tres" id="2_gyokh"]
 [ext_resource type="Material" uid="uid://38t1hge5o0fa" path="res://Assets/LighterFireMat.tres" id="3_3ovip"]
 
@@ -118,14 +119,17 @@ _data = {
 &"Open": SubResource("Animation_8ldup")
 }
 
-[node name="Lighter" type="Node3D" unique_id=697738351 node_paths=PackedStringArray("_animationPlayer")]
+[node name="Lighter" type="RigidBody3D" unique_id=966817795 node_paths=PackedStringArray("_animationPlayer")]
+collision_layer = 32768
 script = ExtResource("1_qyj5j")
 _animationPlayer = NodePath("AnimationPlayer")
+description = &"Lighter"
+IS_ITEM = true
+ITEM_ICON = ExtResource("2_b5rru")
+ITEM_POSITION = Vector3(0.36627138, -0.27877438, -0.60281557)
+ITEM_ROTATION = Vector3(-0.015998797, 0.10953888, 0.14445187)
 
-[node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=27668838]
-collision_layer = 32768
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=349439234]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=349439234]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00030517578, 0.028366089, -3.2424927e-05)
 shape = SubResource("BoxShape3D_7mb0h")
 
@@ -139,6 +143,7 @@ bones/0/enabled = true
 bones/0/position = Vector3(5.6565104e-09, -0.05958215, 0.057349008)
 bones/0/rotation = Quaternion(0, -0.707107, 0, 0.70710653)
 bones/0/scale = Vector3(1, 0.99999994, 1)
+bones/0/skin_scale = Vector3(1, 1, 1)
 bones/1/name = "Cap"
 bones/1/parent = 0
 bones/1/rest = Transform3D(1, 0, -5.684342e-14, 0, 1, 0, 5.684342e-14, 0, 1, -4.2951753e-15, 0.12400851, -4.440892e-16)
@@ -146,6 +151,7 @@ bones/1/enabled = true
 bones/1/position = Vector3(-4.2951753e-15, 0.12400851, -4.440892e-16)
 bones/1/rotation = Quaternion(0, -2.842171e-14, 0, 1)
 bones/1/scale = Vector3(1, 1, 1)
+bones/1/skin_scale = Vector3(1, 1, 1)
 bones/2/name = "Fire_2"
 bones/2/parent = 0
 bones/2/rest = Transform3D(1, 0, -5.684342e-14, 0, 1, 0, 5.684342e-14, 0, 1, -0.05439366, 0.1597814, 4.1282995e-08)
@@ -153,6 +159,7 @@ bones/2/enabled = true
 bones/2/position = Vector3(-0.05439366, 0.1597814, 4.1282995e-08)
 bones/2/rotation = Quaternion(0, -2.842171e-14, 0, 1)
 bones/2/scale = Vector3(0.096369624, 0.096369624, 0.096369624)
+bones/2/skin_scale = Vector3(1, 1, 1)
 
 [node name="Lighter" type="MeshInstance3D" parent="Armature/Skeleton3D" unique_id=2010054413]
 mesh = SubResource("ArrayMesh_vdwcq")
@@ -161,7 +168,6 @@ skeleton = NodePath("..")
 surface_material_override/0 = ExtResource("2_gyokh")
 
 [node name="BoneAttachment3D" type="BoneAttachment3D" parent="Armature/Skeleton3D" unique_id=34435308]
-transform = Transform3D(-6.8928934e-08, 0, -0.096369624, 0, 0.09636962, 0, 0.096369624, 0, -6.8928934e-08, 3.2788923e-09, 0.10019923, 0.0029553473)
 bone_name = "Fire_2"
 bone_idx = 2
 

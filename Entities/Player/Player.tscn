@@ -5,12 +5,13 @@
 [ext_resource type="Script" uid="uid://du5mikffthajl" path="res://Entities/Player/Head.gd" id="2_hj1c0"]
 [ext_resource type="Script" uid="uid://t5j50pi3sph" path="res://Common/ValueResource.gd" id="2_x44r4"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="3_an6q6"]
-[ext_resource type="PackedScene" uid="uid://diicia8hqutev" path="res://Objects/Lighter.tscn" id="4_1des2"]
 [ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="4_an6q6"]
 [ext_resource type="Script" uid="uid://bngwqfgm1fuok" path="res://Entities/Player/Hand.gd" id="5_t38ms"]
 [ext_resource type="Texture2D" uid="uid://de1ya0ix1k01" path="res://Assets/StaminaBar.png" id="9_761t5"]
+[ext_resource type="Script" uid="uid://1fmk631060tt" path="res://Entities/Player/Description.gd" id="9_jynvv"]
 [ext_resource type="Texture2D" uid="uid://dpsfyn5jxdnlo" path="res://Assets/Crosshair.png" id="10_hacra"]
 [ext_resource type="Script" uid="uid://d2xoi31ctfmlx" path="res://Entities/Player/StaminaBar.gd" id="10_jynvv"]
+[ext_resource type="Script" uid="uid://dpr1xtiwrs325" path="res://Entities/Player/Hotbar.gd" id="12_lmeus"]
 
 [sub_resource type="Resource" id="Resource_hj1c0"]
 script = ExtResource("2_x44r4")
@@ -45,12 +46,14 @@ collision_layer = 0
 script = ExtResource("1_vweq0")
 ACCELERATION = 70.0
 CAMERA_SENS = 0.006
+SPRINT_ENERGY = 21.0
+SPRINT_RECOVERY = 17.0
 _health = SubResource("Resource_hj1c0")
 _stamina = SubResource("Resource_761t5")
 _head = NodePath("Head")
 _hand = NodePath("Head/Hand")
 _collisionShape = NodePath("CollisionShape3D")
-_staminaBar = NodePath("Interface/StaminaBar")
+_staminaBar = NodePath("Interface/Control/StaminaBar")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=651253389]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -77,25 +80,65 @@ _rayCast = NodePath("RayCast3D")
 
 [node name="RayCast3D" type="RayCast3D" parent="Head/Hand" unique_id=2024151356]
 transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-target_position = Vector3(0, 0, -2)
+target_position = Vector3(0, 0, -3.5)
 collision_mask = 32768
-
-[node name="Lighter" parent="Head/Hand" unique_id=697738351 instance=ExtResource("4_1des2")]
-transform = Transform3D(0.98340225, -0.14481798, 0.10930596, 0.14393161, 0.9894583, 0.015998116, -0.11047051, 1.8626451e-09, 0.99387944, 0.36627138, -0.27877438, -0.60281557)
-IS_ITEM = true
 
 [node name="Interface" type="CanvasLayer" parent="." unique_id=971462182]
 
-[node name="StaminaBar" type="TextureProgressBar" parent="Interface" unique_id=189600560]
+[node name="Control" type="Control" parent="Interface" unique_id=333344961]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CrossHair" type="TextureRect" parent="Interface/Control" unique_id=556797591]
+use_parent_material = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("10_hacra")
+
+[node name="Description" type="Label" parent="Interface/Control" unique_id=1640535500 node_paths=PackedStringArray("_hand")]
+use_parent_material = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = 11.0
+offset_right = 20.0
+offset_bottom = 34.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("9_jynvv")
+_hand = NodePath("../../../Head/Hand")
+
+[node name="StaminaBar" type="TextureProgressBar" parent="Interface/Control" unique_id=189600560]
+use_parent_material = true
+layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -115.0
-offset_top = -130.0
-offset_right = 115.0
-offset_bottom = -119.0
+offset_left = -80.0
+offset_top = -54.0
+offset_right = 80.0
+offset_bottom = -43.0
 grow_horizontal = 2
 grow_vertical = 0
 max_value = 1.0
@@ -112,13 +155,17 @@ texture_progress = SubResource("AtlasTexture_jynvv")
 script = ExtResource("10_jynvv")
 _resource = SubResource("Resource_761t5")
 
-[node name="CenterContainer" type="CenterContainer" parent="Interface" unique_id=1809302116]
-anchors_preset = 15
+[node name="Hotbar" type="VBoxContainer" parent="Interface/Control" unique_id=2141449872 node_paths=PackedStringArray("_hand")]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="CrossHair" type="TextureRect" parent="Interface/CenterContainer" unique_id=556797591]
-layout_mode = 2
-texture = ExtResource("10_hacra")
+offset_left = -46.0
+offset_top = -81.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/separation = 10
+script = ExtResource("12_lmeus")
+_hand = NodePath("../../../Head/Hand")

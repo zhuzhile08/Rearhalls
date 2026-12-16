@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dkevesx4j5k78"]
+
+[ext_resource type="Script" uid="uid://dn01ovgs37063" path="res://Interfaces/HUD/HotbarSlot.gd" id="1_sebwp"]
+
+[node name="HotbarSlot" type="Button" unique_id=257421876]
+custom_minimum_size = Vector2(24, 24)
+custom_maximum_size = Vector2(24, 24)
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -10.0
+offset_top = -20.0
+offset_right = 10.0
+grow_horizontal = 2
+grow_vertical = 0
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("1_sebwp")

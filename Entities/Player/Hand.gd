@@ -12,6 +12,14 @@ class_name PlayerHand
 #endregion
 
 
+#region Signals
+
+signal itemSelected(index : int)
+signal itemPickedUp(index : int, item : GameObject)
+
+#endregion
+
+
 #region Member variables
 
 var _currentItemIdx : int = 0
@@ -24,11 +32,19 @@ var _currentItemIdx : int = 0
 func _ready() -> void:
 	assert(_rayCast != null, "PlayerHand()._ready(): Frontal ray cast not assigned!")
 
-	items[_currentItemIdx] = $Lighter
-
-
 func _physics_process(delta: float) -> void:
 	_processInputs()
+
+#endregion
+
+
+#region Public functions
+
+func getSeenGameObject() -> GameObject:
+	var hit = _rayCast.get_collider()
+	if hit is GameObject:
+		return hit as GameObject
+	return null
 
 #endregion
 
@@ -41,14 +57,18 @@ func _processInputs() -> void:
 		if item != null:
 			item.use()
 
-	if Input.is_action_pressed("PickUp"):
-		var hit = _rayCast.get_collider()
-		if hit is GameObject:
-			var object := hit as GameObject
+	if Input.is_action_just_pressed("Interact"):
+		var object := getSeenGameObject()
+		if object != null:
 			if object.IS_ITEM:
 				_pickUpItem(object)
 			else:
 				object.use()
+
+	if Input.is_action_just_pressed("Drop"):
+		var item := items[_currentItemIdx]
+		if item != null:
+			item.drop()
 
 	var selectItem := Input.get_axis("Item1", "Item2")
 	if selectItem != 0.0:
@@ -58,16 +78,26 @@ func _processInputs() -> void:
 func _pickUpItem(object : GameObject) -> void:
 	var item := items[_currentItemIdx]
 	if item != null:
-		pass # Drop item
+		item.drop()
 
-	item = object
+	object.pickUp(self)
+	items[_currentItemIdx] = object
+
+	itemPickedUp.emit(_currentItemIdx, object)
 
 func _switchItem(index : int) -> void:
 	if index == _currentItemIdx:
 		return
 
-	# something something
+	var currentItem := items[_currentItemIdx]
+	if currentItem != null:
+		currentItem.lower()
+
+	var nextItem := items[index]
+	if nextItem != null:
+		nextItem.raise()
 
 	_currentItemIdx = index
+	itemSelected.emit(_currentItemIdx)
 
 #endregion

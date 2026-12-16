@@ -32,7 +32,7 @@ enum State {
 @export var CAMERA_SENS : float = 0.01
 @export var INVERT_CAMERA : float = 1.0
 @export var CAMERA_MAX_TILT : float = 0.9
-@export var CAMERA_MIN_TILT : float = -0.8
+@export var CAMERA_MIN_TILT : float = -1.5
 @export var CAMERA_FOV : float = 70
 @export var SPRINTING_FOV : float = 75
 
@@ -87,9 +87,6 @@ func _ready() -> void:
 	_health.reset()
 	_stamina.reset()
 
-	# TODO
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-
 
 func _physics_process(delta: float) -> void:
 	var direction := Input.get_vector("Left", "Right", "Forwards", "Backwards")
@@ -97,6 +94,12 @@ func _physics_process(delta: float) -> void:
 	_processStates(delta, _inputToState(direction))
 	_processMovement(delta, direction)
 	_processVisuals()
+	
+	# TODO
+	if Input.is_action_pressed("ui_accept"):
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	elif Input.is_action_pressed("ui_cancel"):
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 	if not is_on_floor():
 		velocity.y -= GRAVITY * delta

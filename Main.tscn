@@ -1,32 +1,28 @@
 [gd_scene format=3 uid="uid://b6a3cqnb2p3pf"]
 
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="1_cm0pq"]
-[ext_resource type="Shader" uid="uid://ce5s53fhx6q4d" path="res://addons/psx_shader/shaders/psx_screen.gdshader" id="2_r0du0"]
+[ext_resource type="Script" uid="uid://ckoax752pf2nw" path="res://Scenes/World.gd" id="1_fos0i"]
+[ext_resource type="Material" uid="uid://bbhurioepoege" path="res://Assets/DefaultScreenMat.tres" id="2_fos0i"]
 [ext_resource type="PackedScene" uid="uid://drj5l6cuickqd" path="res://Entities/Player/Player.tscn" id="2_uu6xs"]
+[ext_resource type="PackedScene" uid="uid://diicia8hqutev" path="res://Objects/Lighter.tscn" id="5_fos0i"]
 
 [sub_resource type="Environment" id="Environment_cm0pq"]
 ambient_light_source = 2
 ambient_light_color = Color(0.9006021, 0.87090254, 0.7858491, 1)
 ambient_light_energy = 0.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ts7x6"]
-shader = ExtResource("2_r0du0")
-shader_parameter/screen_amount = 1.0
-shader_parameter/screen_pixel_size = 1.0
-shader_parameter/screen_color_bits = 5
-shader_parameter/screen_dither = 1.0
-shader_parameter/grain = 0.0
-shader_parameter/vignette = 0.0
-
 [node name="Main" type="Node" unique_id=1552857746]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=572021263]
+[node name="World" type="Node3D" parent="." unique_id=453882665]
+script = ExtResource("1_fos0i")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="World" unique_id=572021263]
 environment = SubResource("Environment_cm0pq")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="WorldEnvironment" unique_id=1451662355]
+[node name="CanvasLayer" type="CanvasLayer" parent="World/WorldEnvironment" unique_id=1451662355]
 
-[node name="ColorRect" type="ColorRect" parent="WorldEnvironment/CanvasLayer" unique_id=1383346014]
-material = SubResource("ShaderMaterial_ts7x6")
+[node name="ColorRect" type="ColorRect" parent="World/WorldEnvironment/CanvasLayer" unique_id=1383346014]
+material = ExtResource("2_fos0i")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -34,22 +30,28 @@ grow_horizontal = 2
 grow_vertical = 2
 metadata/_edit_use_anchors_ = true
 
-[node name="Camera3D" type="Camera3D" parent="WorldEnvironment" unique_id=2098843215]
+[node name="Camera3D" type="Camera3D" parent="World/WorldEnvironment" unique_id=2098843215]
 physics_interpolation_mode = 2
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8514905, 0)
 top_level = true
 fov = 70.0
 
-[node name="PhantomCameraHost" type="Node" parent="WorldEnvironment/Camera3D" unique_id=618889581]
+[node name="PhantomCameraHost" type="Node" parent="World/WorldEnvironment/Camera3D" unique_id=618889581]
 process_priority = 300
 process_physics_priority = 300
 script = ExtResource("1_cm0pq")
 metadata/_custom_type_script = "uid://bd046eokvcnu2"
 
-[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=751793672]
+[node name="CSGBox3D" type="CSGBox3D" parent="World" unique_id=751793672]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
 use_collision = true
 size = Vector3(33, 1, 34)
 
-[node name="Player" parent="." unique_id=837175114 instance=ExtResource("2_uu6xs")]
+[node name="Player" parent="World" unique_id=837175114 instance=ExtResource("2_uu6xs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2679491, 0)
+
+[node name="Lighter" parent="World" unique_id=697738351 instance=ExtResource("5_fos0i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9126725, 2.446337, 0)
+
+[node name="Lighter2" parent="World" unique_id=966817795 instance=ExtResource("5_fos0i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.825345, 3.857719, 3.5954475)
