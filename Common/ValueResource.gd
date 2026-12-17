@@ -1,4 +1,4 @@
-// https://github.com/Divine-Comedy-Studios/Project-Polearm/blob/demo-v1.0.0/Components/NumericResource/ValueResource.gd
+# https://github.com/Divine-Comedy-Studios/Project-Polearm/blob/demo-v1.0.0/Components/NumericResource/ValueResource.gd
 
 extends Resource
 class_name ValueResource
