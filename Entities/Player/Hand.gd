@@ -66,9 +66,9 @@ func _processInputs() -> void:
 				object.use()
 
 	if Input.is_action_just_pressed("Drop"):
-		var item := items[_currentItemIdx]
-		if item != null:
-			item.drop()
+		_dropCurrentItem()
+
+		itemPickedUp.emit(_currentItemIdx, null)
 
 	var selectItem := Input.get_axis("Item1", "Item2")
 	if selectItem != 0.0:
@@ -76,13 +76,10 @@ func _processInputs() -> void:
 
 
 func _pickUpItem(object : GameObject) -> void:
-	var item := items[_currentItemIdx]
-	if item != null:
-		item.drop()
+	_dropCurrentItem()
 
 	object.pickUp(self)
 	items[_currentItemIdx] = object
-
 	itemPickedUp.emit(_currentItemIdx, object)
 
 func _switchItem(index : int) -> void:
@@ -99,5 +96,12 @@ func _switchItem(index : int) -> void:
 
 	_currentItemIdx = index
 	itemSelected.emit(_currentItemIdx)
+
+
+func _dropCurrentItem() -> void:
+	var item := items[_currentItemIdx]
+	if item != null:
+		item.drop()
+		items[_currentItemIdx] = null
 
 #endregion

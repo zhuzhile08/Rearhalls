@@ -11,3 +11,7 @@ class_name HotbarSlot
 			icon = value.ITEM_ICON
 		else:
 			icon = null
+
+@export var index : int:
+	set(value):
+		$Label.text = str(value + 1)

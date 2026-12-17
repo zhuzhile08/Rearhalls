@@ -29,6 +29,8 @@ func _ready() -> void:
 
 	for i : int in _hand.items.size():
 		var slot := HotbarSlotScene.instantiate()
+		slot.index = i
+
 		_slots.push_back(slot)
 		add_child(slot)
 

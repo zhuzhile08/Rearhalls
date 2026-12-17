@@ -5,7 +5,7 @@ extends GameObject
 
 @export var _animationPlayer : AnimationPlayer = null
 
-var _open : bool = false
+var _opened : bool = false
 
 #endregion
 
@@ -13,6 +13,8 @@ var _open : bool = false
 #region Built-in functions
 
 func _ready() -> void:
+	super._ready()
+
 	assert(_animationPlayer != null, "Lighter._ready(): AnimationPlayer not assigned!")
 
 	_animationPlayer.play("Close")
@@ -23,11 +25,28 @@ func _ready() -> void:
 #region Override functions
 
 func use() -> void:
-	if _open:
-		_animationPlayer.play("Close")
-		_open = false
+	if _opened:
+		_close()
 	else:
-		_animationPlayer.play("Open")
-		_open = true
+		_open()
+
+func lower() -> void:
+	super.lower()
+
+	if _opened:
+		_close()
+
+#endregion
+
+
+#region Private functions
+
+func _open() -> void:
+	_animationPlayer.play("Open")
+	_opened = true
+
+func _close() -> void:
+	_animationPlayer.play("Close")
+	_opened = false
 
 #endregion

@@ -38,11 +38,10 @@ enum State {
 
 @export_group("Sprint config")
 @export var SPRINT_ENERGY : float = 20
-@export var SPRINT_RECOVERY : float = 15
 @export var SPRINT_RECOVERY_SPEED_PENALTY : float = 0.6
 
 @export_group("Health config")
-@export var HEALTH_RECOVERY : float = 6.0
+@export var HEALTH_RECOVERY_WAIT : float = 4.0
 
 @export_group("Resources")
 @export var _health : ValueResource
@@ -90,16 +89,13 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	var direction := Input.get_vector("Left", "Right", "Forwards", "Backwards")
-	
+
 	_processStates(delta, _inputToState(direction))
 	_processMovement(delta, direction)
 	_processVisuals()
-	
-	# TODO
-	if Input.is_action_pressed("ui_accept"):
-		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	elif Input.is_action_pressed("ui_cancel"):
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+	_stamina.tick(delta)
+	_health.tick(delta)
 
 	if not is_on_floor():
 		velocity.y -= GRAVITY * delta
@@ -113,6 +109,15 @@ func _input(event : InputEvent) -> void:
 
 		rotation.y -= e.relative.x * CAMERA_SENS
 		_head.rotation.x = clamp(_head.rotation.x - e.relative.y * CAMERA_SENS * INVERT_CAMERA, CAMERA_MIN_TILT, CAMERA_MAX_TILT)
+
+#endregion
+
+
+#region Public functions
+
+func takeDamage(damage : float) -> void:
+	_health.value -= damage
+	_health.recoveryTimer = HEALTH_RECOVERY_WAIT
 
 #endregion
 
@@ -134,12 +139,11 @@ func _processStates(delta : float, state : State) -> void:
 	if state == State.sprinting:
 		if not velocity.is_zero_approx():
 			_stamina.value -= SPRINT_ENERGY * delta
+			_stamina.recoveryTimer = 0.1
 			if _stamina.value <= 0.0:
 				_recoveringStamina = true
-	else:
-		_stamina.value += SPRINT_RECOVERY * delta
-		if _stamina.value == _stamina.maxValue:
-			_recoveringStamina = false
+	elif _stamina.value == _stamina.maxValue:
+		_recoveringStamina = false
 
 	if _state != State.sneaking && state == State.sneaking:
 		_sneak()
@@ -181,7 +185,6 @@ func _processVisuals() -> void: # TODO: use velocity instead of state
 					_head.bob(7, 0.04)
 	else:
 		_head.bob(3, 0.02)
-
 
 func _sneak() -> void:
 	_head.setHeadHeight(-SNEAKING_HEIGHT_DIFF)
